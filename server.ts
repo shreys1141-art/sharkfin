@@ -3,7 +3,6 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import express from 'express';
 import cookieParser from 'cookie-parser';
-import { createServer as createViteServer } from 'vite';
 import {
   SESSION_COOKIE_NAME,
   STATE_COOKIE_NAME,
@@ -17,7 +16,7 @@ import {
   renderOAuthCallbackHtml,
   saveNotionSession,
 } from './server/oauthHelpers.ts';
-import { RagChunkInput, RetrievalMode, runAdvancedRagSearch } from './server/rag.ts';
+import { type RagChunkInput, type RetrievalMode, runAdvancedRagSearch } from './server/rag.ts';
 
 const NOTION_AUTHORIZE_URL = 'https://api.notion.com/v1/oauth/authorize';
 const NOTION_TOKEN_URL = 'https://api.notion.com/v1/oauth/token';
@@ -503,6 +502,7 @@ app.post('/api/rag/search', (req, res) => {
 async function startServer() {
   const port = Number(process.env['PORT'] || 3000);
   if (process.env['NODE_ENV'] !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
