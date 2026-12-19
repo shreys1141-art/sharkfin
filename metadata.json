@@ -1,0 +1,6 @@
+{
+  "name": "My Finances",
+  "description": "Personal finance workspace for the US market to track net worth, accounts, cash flow, transactions, monthly budgets, subscriptions, and savings goals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
